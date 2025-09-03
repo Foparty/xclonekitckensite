@@ -1,1 +1,24 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+:root {
+  --bg-400: rgb(255, 255, 253);
+  --bg-600: rgb(244, 243, 240);
+  --fg-400: rgb(41, 40, 37);
+  --accent-400: rgb(220, 131, 67);
+}
+
+body {
+  background: var(--bg-400);
+  color: var(--fg-400);
+  font-family: 'Roboto', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Schibsted Grotesk', sans-serif;
+  color: var(--fg-400);
+}

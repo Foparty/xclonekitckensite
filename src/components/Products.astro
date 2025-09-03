@@ -1,0 +1,128 @@
+<section class="mark">
+  <div class="scroller" animation-direction="left" animation-speed="fast">
+    <ul class="tagList scrollerInner">
+      <li>test 1</li>
+      <li>test 2</li>
+      <li>test 3</li>
+      <li>test 4</li>
+      <li>test 5</li>
+      <li>test 6</li>
+      <li>test 7</li>
+      <li>test 8</li>
+    </ul>
+  </div>
+
+  <div class="scroller" animation-direction="right">
+    <ul class="tagList scrollerInner">
+      <li>test 1</li>
+      <li>test 2</li>
+      <li>test 3</li>
+      <li>test 4</li>
+      <li>test 5</li>
+      <li>test 6</li>
+      <li>test 7</li>
+      <li>test 8</li>
+    </ul>
+  </div>
+</section>
+
+<script is:inline>
+  const scrollers = document.querySelectorAll(".scroller");
+  console.log(scrollers);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addAnimation();
+  }
+  function addAnimation() {
+    scrollers.forEach((scroller) => {
+      scroller.setAttribute("data-animated", "true");
+
+      const scrollerInner = scroller.querySelector(".scrollerInner");
+      const scrolletContent = Array.from(scrollerInner.children);
+
+      scrolletContent.forEach((item) => {
+        const duplicatedItem = item.cloneNode(true);
+        duplicatedItem.setAttribute("aria-hidden", "true");
+        scrollerInner.appendChild(duplicatedItem);
+      });
+    });
+  }
+</script>
+
+<style>
+  .mark {
+    margin-block: 40% 4rem;
+    @media (width > 960px) {
+      margin-block: 35% 4rem;
+    }
+  }
+  .scroller {
+    width: 600px;
+    /* overflow: hidden; */
+    margin-inline: auto;
+    border: 2px solid lime;
+    &[data-animated="true"] {
+      overflow: hidden;
+      -webkit-mask: linear-gradient(
+        90deg,
+        transparent,
+        white 20%,
+        white 80%,
+        transparent
+      );
+      mask: linear-gradient(
+        90deg,
+        transparent,
+        white 20%,
+        white 80%,
+        transparent
+      );
+    }
+  }
+
+  .tagList {
+    margin: 0;
+    padding-inline: 0;
+    list-style: none;
+    width: max-content;
+    li {
+      padding: 1rem;
+      background: lightblue;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.5rem 1rem -0.25rem rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  .scrollerInner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  [data-animated="true"] .scrollerInner {
+    width: max-content;
+    flex-wrap: nowrap;
+    animation: markee var(--animation-duration, 40s)
+      var(--animation-direction, forwards) linear infinite;
+  }
+
+  .scroller[animation-direction="right"] {
+    --animation-direction: reverse;
+  }
+  .scroller[animation-direction="left"] {
+    --animation-direction: forwards;
+  }
+
+  .scroller[animation-speed="fast"] {
+    --animation-duration: 20s;
+  }
+  .scroller[animation-speed="slow"] {
+    --animation-duration: 40s;
+  }
+
+  @keyframes markee {
+    to {
+      transform: translateX(calc(-50% - 0.5rem));
+    }
+  }
+</style>
